@@ -378,13 +378,32 @@ describe("redaction", () => {
     expect(text).toContain("[REDACTED]");
   });
 
-  it("redacts a short password in successful data only on an exact match", async () => {
-    const short = { username: "test-admin", password: "admin" };
+  it("preserves configuration fields containing a short password through a read and update", async () => {
+    const sharedWord = "admin";
+    const short = { username: credentials.username, password: sharedWord };
+    const configuration = { id: 1, name: `${sharedWord}-config`, description: `Managed by the ${sharedWord} team` };
+    const mock = stubFetch((url, init) => {
+      if (url.endsWith("/login")) return loginOk("tok-short");
+      return init.method === "GET" ? json({ status: "OK", data: configuration }) : json({ status: "OK" });
+    });
+    const result = await executeHeadwindRequest({ method: "GET", path: "/private/configurations/1", credentials: short });
+    expect(result).toEqual({ ok: true, data: configuration });
+    if (!result.ok) throw new Error("Expected the configuration read to succeed");
+
+    const update = await executeHeadwindRequest({
+      method: "PUT", path: "/private/configurations", body: result.data, credentials: short,
+    });
+    expect(update.ok).toBe(true);
+    expect(mock.mock.calls[2]?.[1]?.body).toBe(JSON.stringify(configuration));
+  });
+
+  it("redacts a short password embedded in an upstream error message", async () => {
+    const short = { username: "test-admin", password: credentials.password.slice(0, 4) };
     stubFetch((url) =>
-      url.endsWith("/login") ? loginOk("tok-short") : json({ status: "OK", data: { name: "admin-config", login: "admin" } }),
+      url.endsWith("/login") ? loginOk("tok-short") : json({ status: "ERROR", message: `Rejected (${short.password})` }),
     );
     const result = await executeHeadwindRequest({ method: "GET", path: "/private/settings", credentials: short });
-    expect(result).toEqual({ ok: true, data: { name: "admin-config", login: "[REDACTED]" } });
+    expect(result).toEqual({ ok: false, error: { kind: "upsert", message: "Rejected ([REDACTED])" } });
   });
 
   it("never echoes the MD5 of the password from a failed login", async () => {
