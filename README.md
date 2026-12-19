@@ -1,17 +1,17 @@
 # Headwind MDM MCP Server
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io/)
 
 This repository contains a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes selected [Headwind MDM](https://h-mdm.com) REST API operations to MCP-compatible clients.
 
-The server is an independent MIT-licensed client of the Headwind MDM REST API. It does not copy or bundle Headwind MDM server code.
+The server is an independent Apache-2.0-licensed client of the Headwind MDM REST API. It does not copy or bundle Headwind MDM server code.
 
 ## Upstream license
 
 The Headwind MDM server is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html) (`h-mdm/hmdm-server`).
 
-This MCP server is licensed under the MIT License and is distributed as an independent client. The Apache-2.0 and MIT licenses are compatible. No Headwind MDM source code is copied into this repository; the endpoint list was derived from the public Headwind source.
+This MCP server is licensed under the Apache License 2.0 and is distributed as an independent client. No Headwind MDM source code is copied into this repository; the endpoint list was derived from the public source.
 
 Upstream contributions to the Headwind MDM server follow its [CLA/CONTRIBUTING](https://github.com/h-mdm/hmdm-server) process. Please ask before contributing to this MCP repository or upstream.
 

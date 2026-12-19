@@ -136,6 +136,7 @@ async function main() {
     proc.stderr.on("data", (chunk) => (stderr += chunk));
     const timer = setTimeout(() => { proc.kill(); resolveExit({ code: "timeout", stderr }); }, 5000);
     proc.on("exit", (code) => { clearTimeout(timer); resolveExit({ code, stderr }); });
+    proc.on("error", (error) => { clearTimeout(timer); resolveExit({ code: "spawn-error", stderr: String(error) }); });
   });
   check(httpExit.code === 1 && httpExit.stderr.includes("HMDM_BASE_URL is required"), "http mode with HMDM_BASE_URL unset exits 1 at startup");
 }

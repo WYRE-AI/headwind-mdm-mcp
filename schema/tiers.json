@@ -99,9 +99,9 @@
     "tier": "read",
     "operation": "pluginsActiveGet"
   },
-  "hmdm_update_check_get": {
+  "hmdm_version_check_get": {
     "tier": "read",
-    "operation": "updateCheckGet"
+    "operation": "versionCheckGet"
   },
   "hmdm_audit_logs_search": {
     "tier": "read",

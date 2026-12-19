@@ -172,7 +172,7 @@ export const ENDPOINTS: readonly EndpointSpec[] = [
     description: "[read] List the active plugins.", destructiveHint: false, params: NO_PARAMS,
   },
   {
-    name: "hmdm_update_check_get", tier: "read", method: "GET", path: "/private/update/check", operation: "updateCheckGet",
+    name: "hmdm_version_check_get", tier: "read", method: "GET", path: "/private/update/check", operation: "versionCheckGet",
     description: "[read] Check for server updates.", destructiveHint: false, params: NO_PARAMS,
   },
   {

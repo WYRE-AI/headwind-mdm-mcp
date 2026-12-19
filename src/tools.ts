@@ -5,6 +5,7 @@ import { InputError, buildRequest, executeHeadwindRequest, getBaseUrl, resolveRe
 import { getEnabledTiers } from "./tiers.js";
 
 export interface HeadwindToolSpec {
+  /** A tool catalog entry and the endpoint it exposes. */
   tool: Tool;
   endpoint: EndpointSpec;
   tier: HeadwindTier;
@@ -39,7 +40,7 @@ function makeTool(endpoint: EndpointSpec): Tool {
       title: `Headwind MDM: ${endpoint.name}`,
       readOnlyHint: endpoint.tier === "read",
       destructiveHint: endpoint.destructiveHint,
-      idempotentHint: endpoint.method === "GET" || endpoint.method === "PUT" || endpoint.method === "DELETE",
+      idempotentHint: endpoint.method === "GET" || endpoint.method === "DELETE",
       openWorldHint: true,
     },
   };
@@ -48,10 +49,12 @@ function makeTool(endpoint: EndpointSpec): Tool {
 const SPECS: readonly HeadwindToolSpec[] = ENDPOINTS.map((endpoint) => ({ tool: makeTool(endpoint), endpoint, tier: endpoint.tier }));
 
 export function getAllToolSpecs(): readonly HeadwindToolSpec[] {
+  /** Returns every tool specification in the endpoint catalogue. */
   return SPECS;
 }
 
 export function getToolSpec(name: string): HeadwindToolSpec | undefined {
+  /** Returns the tool specification for a tool name, if it exists. */
   return SPECS.find((spec) => spec.tool.name === name);
 }
 
@@ -60,6 +63,7 @@ function errorResult(message: string): CallToolResult {
 }
 
 export async function callHeadwindTool(name: string, args: Record<string, unknown>): Promise<CallToolResult> {
+  /** Executes a tool and returns an error result for unknown tools, disabled tiers, missing base URLs, or missing credentials. */
   const spec = getToolSpec(name);
   if (!spec) return errorResult(`Unknown tool: ${name}`);
   if (!getEnabledTiers().has(spec.tier)) {

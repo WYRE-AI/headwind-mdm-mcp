@@ -4,6 +4,7 @@ export const ALL_TIERS: readonly ToolTier[] = ["read", "write", "admin"];
 export const DEFAULT_TIERS: readonly ToolTier[] = ["read"];
 
 export function parseEnabledTiers(raw: string | undefined): Set<ToolTier> {
+  /** Parses a comma-separated tier list, defaulting to read-only access. */
   const tokens = (raw ?? "")
     .split(",")
     .map((token) => token.trim().toLowerCase())
@@ -22,10 +23,12 @@ export function parseEnabledTiers(raw: string | undefined): Set<ToolTier> {
 }
 
 export function getEnabledTiers(env: NodeJS.ProcessEnv = process.env): Set<ToolTier> {
+  /** Returns the tool tiers enabled for the supplied environment. */
   return parseEnabledTiers(env.HMDM_TOOL_TIERS);
 }
 
 export function isToolEnabled(toolName: string, enabled: ReadonlySet<ToolTier>): boolean {
+  /** Returns whether the tool's tier is enabled for the supplied tier set. */
   const info = TOOL_TIERS[toolName];
   return info !== undefined && enabled.has(info.tier);
 }

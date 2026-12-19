@@ -29,13 +29,16 @@ export const OPERATION_TO_TOOL: Record<string, string> = Object.fromEntries(
 );
 
 export function getToolTier(toolName: string): ToolTier | undefined {
+  /** Returns the tier assigned to a tool, if the tool is known. */
   return TOOL_TIERS[toolName]?.tier;
 }
 
 export function getToolOperation(toolName: string): string | undefined {
+  /** Returns the operation identifier assigned to a tool, if the tool is known. */
   return TOOL_TIERS[toolName]?.operation;
 }
 
 export function isToolDestructive(toolName: string): boolean {
+  /** Returns whether a known tool is classified as destructive. */
   return TOOL_TIERS[toolName]?.destructive === true;
 }

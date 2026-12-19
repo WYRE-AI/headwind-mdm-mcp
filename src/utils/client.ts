@@ -351,7 +351,9 @@ async function login(baseUrl: string, credentials: HeadwindCredentials): Promise
   const token = headerToken || bodyToken;
   if (!response.ok || !token) {
     const upstream = isRecord(body) && typeof body.message === "string" ? `: ${body.message}` : "";
-    throw new HeadwindError("auth", redactAndTruncate(`Headwind MDM authentication failed${upstream}`, [...secrets, token]));
+    const kind = response.status === 401 || response.status === 403 ? "auth" : "http";
+    const reason = response.ok ? "no token in response" : `HTTP status ${response.status}`;
+    throw new HeadwindError(kind, redactAndTruncate(`Headwind MDM authentication failed (${reason})${upstream}`, [...secrets, token]));
   }
   cacheSet(cacheKey(baseUrl, credentials), token);
   return token;
@@ -604,7 +606,7 @@ export async function executeHeadwindRequest(
     return failure("upsert", redactAndTruncate(message, secrets));
   }
   if (!isRecord(body) || body.status !== "OK") {
-    return failure("http", "Headwind MDM response was missing a valid status envelope.");
+    return failure("http", `Headwind MDM response (HTTP status ${response.status}) was missing a valid status envelope.`);
   }
   return { ok: true, data: redactData(body.data ?? null, secrets) };
 }
